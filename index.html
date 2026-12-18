@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Heating &amp; Air | Sample site by Paxton Web Works</title>
+<meta name="description" content="Sample website for a made-up local heating and air business, built by Paxton Web Works to show a mobile-first homepage with tap-to-call, text, an estimate form, appointment requests, and online payment layout.">
+<meta name="theme-color" content="#12304a">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  --navy:#12304a; --navy-2:#0c2236; --blue:#1f6fa8; --ice:#e8f2f9;
+  --heat:#bf431a; --heat-2:#a3380c; --ink:#1b2630; --muted:#5a6772; --line:#d8e0e6; --bg:#ffffff; --soft:#f4f7f9;
+  --radius:10px; --shadow:0 2px 10px rgba(18,48,74,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%;padding-bottom:64px}
+img,svg{max-width:100%;display:block}
+a{color:var(--blue)}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;color:var(--navy);letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6vw,3.1rem)}
+h2{font-size:clamp(1.5rem,4vw,2.1rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.75em 1.4em;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn-heat{background:var(--heat);color:#fff}
+.btn-heat:hover,.btn-heat:focus-visible{background:var(--heat-2)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-2)}
+:focus-visible{outline:3px solid #ffb48f;outline-offset:2px}
+
+/* Top emergency strip + header */
+.strip{background:var(--navy-2);color:#fff;font-size:.9rem;text-align:center;padding:.45em 1em}
+.strip a{color:#ffd2bd;font-weight:700;text-decoration:none;white-space:nowrap}
+header.site{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.logo{font-weight:800;font-size:1.15rem;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:.55em}
+.logo-mark{width:34px;height:34px;border-radius:8px;background:var(--navy);display:grid;place-items:center}
+.nav{display:none;gap:22px}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+.nav a:hover{color:var(--heat)}
+.call-top{white-space:nowrap}
+@media(min-width:880px){.nav{display:flex}}
+
+/* Hero */
+.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:40px 0 48px}
+.hero .grid{display:grid;gap:28px}
+.hero h1{color:#fff}
+.hero p.lead{font-size:1.1rem;color:#d4e3ee;max-width:34em}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 18px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:0;list-style:none;color:#cfe0ec;font-size:.92rem}
+.trust li::before{content:"✓ ";color:#ffb48f;font-weight:700}
+.quote-card{background:#fff;color:var(--ink);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.quote-card h2{font-size:1.3rem;margin-bottom:.2em}
+.quote-card .sub{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+@media(min-width:900px){.hero .grid{grid-template-columns:1.15fr .85fr;align-items:center}}
+
+/* Form */
+label{display:block;font-weight:600;font-size:.9rem;margin:0 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:.7em .8em;border:1px solid #b9c5ce;border-radius:8px;background:#fff;color:var(--ink);min-height:46px}
+textarea{min-height:84px;resize:vertical}
+.field{margin-bottom:12px}
+.row2{display:grid;gap:12px}
+@media(min-width:520px){.row2{grid-template-columns:1fr 1fr}}
+.form-msg{display:none;margin-top:12px;padding:12px;border-radius:8px;background:#e6f4ea;color:#14532d;font-weight:600}
+.fine{font-size:.8rem;color:var(--muted);margin-top:10px}
+
+/* Sections */
+section{padding:56px 0}
+section.alt{background:var(--soft)}
+.sec-head{max-width:40em;margin-bottom:28px}
+.sec-head p{color:var(--muted)}
+.cards{display:grid;gap:16px}
+@media(min-width:620px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.cards.four{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.card .ico{width:46px;height:46px;border-radius:10px;background:var(--ice);display:grid;place-items:center;margin-bottom:14px}
+.card ul{margin:.6em 0 0;padding-left:1.1em;color:var(--muted);font-size:.95rem}
+.card a.more{display:inline-block;margin-top:10px;font-weight:700;text-decoration:none}
+
+/* Emergency band */
+.band{background:var(--heat);color:#fff;padding:28px 0}
+.band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.band h2{color:#fff;margin:0;font-size:1.5rem}
+.band p{margin:0;color:#fff}
+.band .btn{background:#fff;color:var(--heat-2)}
+
+/* Areas */
+.areas{display:grid;gap:22px}
+@media(min-width:820px){.areas{grid-template-columns:1fr 1fr}}
+.badges{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:10px 0 0;list-style:none}
+.badges li{background:var(--ice);color:var(--navy);border-radius:999px;padding:.35em .9em;font-weight:600;font-size:.9rem}
+.county{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:.2em .7em;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+
+/* Plan */
+.plan{display:grid;gap:22px;align-items:center}
+@media(min-width:860px){.plan{grid-template-columns:1.1fr .9fr}}
+.checks{list-style:none;margin:0 0 18px;padding:0}
+.checks li{padding:.35em 0 .35em 1.7em;position:relative}
+.checks li::before{content:"✓";position:absolute;left:0;color:var(--heat);font-weight:800}
+.price-card{background:var(--navy);color:#fff;border-radius:var(--radius);padding:26px}
+.price-card h3{color:#fff}
+.price{font-size:2.2rem;font-weight:800;line-height:1}
+.price small{font-size:1rem;font-weight:600;color:#cfe0ec}
+
+/* Reviews */
+.rev{background:#fff;border:1px solid var(--line);border-left:4px solid var(--heat);border-radius:var(--radius);padding:20px}
+.stars{color:#e0a100;letter-spacing:2px;font-size:1.1rem}
+.rev p{margin:.4em 0 .6em}
+.rev .who{font-weight:700;color:var(--navy);font-size:.92rem}
+.rating-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px;font-weight:700;color:var(--navy)}
+
+/* FAQ */
+details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details p{margin:.7em 0 0;color:var(--muted)}
+
+/* Footer */
+footer{background:var(--navy-2);color:#b9cddb;padding:38px 0 26px;font-size:.93rem}
+footer a{color:#fff}
+footer .cols{display:grid;gap:22px}
+@media(min-width:760px){footer .cols{grid-template-columns:1.2fr 1fr 1fr}}
+footer h3{color:#fff;font-size:1rem}
+.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:24px;padding-top:16px;font-size:.82rem}
+
+/* Sticky mobile call bar */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:1px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.12)}
+.callbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:.5em;min-height:56px;font-weight:800;text-decoration:none;font-size:1rem}
+.callbar .c1{background:var(--heat);color:#fff}
+.callbar .c2{background:var(--navy);color:#fff}
+@media(min-width:880px){.callbar{display:none}body{padding-bottom:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Sample banner */
+.samplebar{background:#fff4d6;color:#5a3b00;border-bottom:2px solid #e8c46a;font-size:.88rem;text-align:center;padding:.5em 1em;line-height:1.4}
+.samplebar strong{color:#3d2700}
+.sample-tag{display:inline-block;background:#fff4d6;color:#5a3b00;border:1px solid #e8c46a;border-radius:6px;padding:.15em .6em;font-size:.78rem;font-weight:700;letter-spacing:.02em;margin-bottom:10px}
+.sample-note{font-size:.85rem;color:#5a3b00;background:#fff8e6;border:1px dashed #d9b45a;border-radius:8px;padding:10px 12px;margin:0 0 14px}
+.btn-text{background:#fff;color:var(--navy);border-color:#fff}
+.btn-text:hover,.btn-text:focus-visible{background:#e8f2f9}
+.btn-outline{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn-outline:hover{background:var(--ice)}
+
+/* Appointments + payment */
+.two{display:grid;gap:22px}
+@media(min-width:860px){.two{grid-template-columns:1fr 1fr;align-items:start}}
+.pay-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.invoice{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 16px}
+.invoice div{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.95rem}
+.invoice div:last-child{border-bottom:0;background:var(--soft);font-weight:800;color:var(--navy)}
+.pay-ways{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.pay-ways li{border:1px solid var(--line);border-radius:6px;padding:.3em .8em;font-size:.85rem;font-weight:600;color:var(--muted)}
+.how{display:grid;gap:16px;counter-reset:step}
+@media(min-width:760px){.how{grid-template-columns:repeat(3,1fr)}}
+.how .card::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;margin-bottom:12px}
+.callbar a{min-width:0}
+.callbar .c3{background:#fff;color:var(--navy);border-left:1px solid var(--line)}
+.call-top svg{flex:none}
+@media(max-width:420px){.logo{font-size:1.02rem}}
+@media(max-width:370px){.logo{font-size:.95rem;gap:.4em}.call-top{padding:.7em 1em}}
+@media(max-width:879px){
+  .samplebar{font-size:.82rem;padding:.4em .8em}
+  .hero{padding:28px 0 36px}
+  .hero .ctas{margin:18px 0 14px}
+}
+@media(max-width:370px){
+  .hero{padding:22px 0 30px}
+  h1{font-size:1.85rem}
+  .hero p.lead{font-size:1rem}
+}
+</style>
+</head>
+<body>
+
+<div class="samplebar" role="note"><strong>Sample site by Paxton Web Works.</strong> &ldquo;Sample Heating &amp; Air&rdquo; is a made-up business, not a real client. The phone number 717-555-0100 is a sample number. No form on this page sends or stores anything.</div>
+
+<div class="strip">Heating &amp; cooling service &middot; <a href="tel:+17175550100">Call 717-555-0100</a> (sample number)</div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Sample Heating &amp; Air home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11"/></svg>
+      </span>
+      Sample Heating &amp; Air
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#appointments">Appointments</a>
+      <a href="#areas">Service Area</a>
+      <a href="#payment">Pay Online</a>
+      <a href="#estimate">Free Estimate</a>
+    </nav>
+    <a class="btn btn-heat call-top" href="tel:+17175550100">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      717-555-0100
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap grid">
+    <div>
+      <p style="margin:0 0 10px"><span class="county">Dauphin &amp; Lancaster County, PA</span></p>
+      <h1 id="h1">Heating &amp; Air Conditioning Done Right, From Call to Repair.</h1>
+      <p class="lead">Sample Heating &amp; Air is a made-up heating and cooling company used to show what a Paxton Web Works homepage looks like: clear services, one-tap calling and texting, and simple request forms.</p>
+      <div class="ctas">
+        <a class="btn btn-heat" href="tel:+17175550100">Call 717-555-0100</a>
+        <a class="btn btn-text" href="sms:+17175550100">Text Us</a>
+        <a class="btn btn-ghost" href="#estimate">Request a Free Estimate</a>
+      </div>
+      
+      <ul class="trust">
+        <li>Tap to call or text</li>
+        <li>Short estimate form</li>
+        <li>Appointment requests</li>
+        <li>Built for phones first</li>
+      </ul>
+    </div>
+
+    <div class="quote-card" id="estimate">
+      <h2>Get a Free Estimate</h2>
+      <p class="sub">Tell us what&rsquo;s going on and how to reach you.</p>
+      <p class="sample-note">Sample form. It does not send or save anything you type.</p>
+      <form id="est" novalidate autocomplete="off">
+        <div class="row2">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        </div>
+        <div class="field"><label for="town">Town</label><input id="town" name="town" autocomplete="address-level2" placeholder="e.g. your town"></div>
+        <div class="field">
+          <label for="need">What do you need?</label>
+          <select id="need" name="need">
+            <option>AC not cooling</option>
+            <option>No heat / furnace problem</option>
+            <option>New system or replacement quote</option>
+            <option>Heat pump or mini-split</option>
+            <option>Maintenance plan / tune-up</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="msg">Details (optional)</label><textarea id="msg" name="msg"></textarea></div>
+        <button class="btn btn-heat" type="submit" style="width:100%">Send My Request</button>
+        <p class="form-msg" id="ok" role="status">This is a sample form, so nothing was sent or saved.</p>
+        <p class="fine">On a real site, this form would email requests to the business. Here it is turned off.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="services" aria-labelledby="svc">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="svc">What We Fix, Install, and Maintain</h2>
+      <p>Straight answers and a written quote before work starts.</p>
+    </div>
+    <div class="cards four">
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f6fa8" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11M9 3l3 2 3-2M9 21l3-2 3 2"/></svg></div>
+        <h3>Air Conditioning</h3>
+        <p>Repair, replacement, and new central AC installation.</p>
+        <ul><li>AC repair &amp; diagnostics</li><li>Central AC replacement</li><li>Ductless mini-splits</li></ul>
+        <a class="more" href="#estimate">Get a quote &rarr;</a>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d9541e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.5.7-2.5 1.5-3.5C10 8.5 10 6 12 3z"/><path d="M6 21h12"/></svg></div>
+        <h3>Heating &amp; Furnaces</h3>
+        <p>Gas, oil, and electric heat &mdash; repairs and replacements.</p>
+        <ul><li>Furnace repair &amp; install</li><li>Boiler service</li><li>No-heat emergency calls</li></ul>
+        <a class="more" href="#estimate">Get a quote &rarr;</a>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f6fa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M7 9h.01M17 9h.01"/></svg></div>
+        <h3>Heat Pumps</h3>
+        <p>Efficient year-round heating and cooling in one system.</p>
+        <ul><li>Heat pump installation</li><li>Dual-fuel systems</li><li>Service &amp; repair</li></ul>
+        <a class="more" href="#estimate">Get a quote &rarr;</a>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d9541e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.1-.6-.6-2.1z"/></svg></div>
+        <h3>Maintenance Plans</h3>
+        <p>Seasonal tune-ups that catch problems before they cost you.</p>
+        <ul><li>Spring AC &amp; fall heat checks</li><li>Priority scheduling</li><li>Discounts on repairs</li></ul>
+        <a class="more" href="#appointments">Request a tune-up &rarr;</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div>
+      <h2>No heat? No cooling? Call or text.</h2>
+      <p>On a real site, these buttons reach the business directly from any phone.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn" href="tel:+17175550100">Call 717-555-0100</a>
+      <a class="btn btn-outline" href="sms:+17175550100">Text Us</a>
+    </div>
+  </div>
+</div>
+
+<section id="appointments" class="alt" aria-labelledby="ap">
+  <div class="wrap two">
+    <div>
+      <h2 id="ap">Request an Appointment</h2>
+      <p>Pick the service you need and a day and time that works. On a real site, the request would go to the business, and they would confirm the time with you.</p>
+      <ul class="checks">
+        <li>Customers ask for a time without calling during work hours</li>
+        <li>The business confirms by phone or text</li>
+        <li>Works on any phone, with no app to download</li>
+      </ul>
+      <p style="margin:0"><a class="btn btn-outline" href="sms:+17175550100">Or text 717-555-0100 (sample)</a></p>
+    </div>
+    <div class="quote-card">
+      <span class="sample-tag">Sample form &mdash; not a live booking system</span>
+      <h2 style="font-size:1.3rem">Appointment Request</h2>
+      <form id="appt" novalidate autocomplete="off">
+        <div class="field">
+          <label for="a-service">Service</label>
+          <select id="a-service" name="service">
+            <option>AC repair</option>
+            <option>Heating repair</option>
+            <option>Seasonal tune-up</option>
+            <option>New system estimate</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="a-day">Preferred day</label><input id="a-day" name="day" type="date"></div>
+          <div class="field">
+            <label for="a-time">Preferred time</label>
+            <select id="a-time" name="time">
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Any time</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="a-name">Name</label><input id="a-name" name="name"></div>
+          <div class="field"><label for="a-phone">Phone</label><input id="a-phone" name="phone" type="tel" inputmode="tel"></div>
+        </div>
+        <button class="btn btn-navy" type="submit" style="width:100%">Request This Time</button>
+        <p class="form-msg" id="a-ok" role="status">This is a sample form, so no appointment was requested and nothing was sent or saved.</p>
+        <p class="fine">Sample only. Nothing you enter here is sent or stored, and no time is booked.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="payment" aria-labelledby="py">
+  <div class="wrap two">
+    <div>
+      <h2 id="py">Pay an Invoice or Deposit Online</h2>
+      <p>A real site can include a &ldquo;Pay online&rdquo; button that takes customers to the business&rsquo;s own payment page, so they can pay an invoice or a deposit from their phone.</p>
+      <div class="how" style="margin-top:18px">
+        <div class="card"><h3>Get the invoice</h3><p style="margin:0;color:var(--muted)">The customer receives the invoice or deposit amount from the business.</p></div>
+        <div class="card"><h3>Tap Pay online</h3><p style="margin:0;color:var(--muted)">The button opens the payment page the business already uses.</p></div>
+        <div class="card"><h3>Get a receipt</h3><p style="margin:0;color:var(--muted)">The payment service emails the receipt and records the payment.</p></div>
+      </div>
+    </div>
+    <div class="pay-card">
+      <span class="sample-tag">Sample &mdash; no payment is connected</span>
+      <h3>Sample invoice</h3>
+      <div class="invoice" aria-label="Sample invoice">
+        <div><span>Invoice</span><span>#SAMPLE-001</span></div>
+        <div><span>Seasonal tune-up (example)</span><span>$0.00</span></div>
+        <div><span>Amount due</span><span>$0.00</span></div>
+      </div>
+      <ul class="pay-ways" aria-label="Example payment methods"><li>Card</li><li>Bank transfer</li><li>Digital wallet</li></ul>
+      <button class="btn btn-heat" type="button" id="pay" style="width:100%">Pay Online (sample)</button>
+      <p class="form-msg" id="p-ok" role="status">Sample only. This button does not open a payment page or charge anything.</p>
+      <p class="fine">No card details are requested on this page. Payments would be handled by the business&rsquo;s own payment provider.</p>
+    </div>
+  </div>
+</section>
+
+<section id="areas" aria-labelledby="ar">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="ar">Proudly Serving Dauphin &amp; Lancaster Counties</h2>
+    <p>Example service area for the sample business. A real site lists the towns the business actually serves.</p></div>
+    <div class="areas">
+      <div class="card">
+        <span class="county">Dauphin County</span>
+        <ul class="badges">
+          <li>Hummelstown</li><li>Hershey</li><li>Middletown</li><li>Harrisburg</li><li>Linglestown</li><li>Steelton</li><li>Highspire</li><li>Grantville</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="county">Lancaster County</span>
+        <ul class="badges">
+          <li>Lancaster</li><li>Elizabethtown</li><li>Mount Joy</li><li>Manheim</li><li>Lititz</li><li>Ephrata</li><li>Columbia</li><li>New Holland</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="ww">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="ww">What This Sample Shows</h2>
+    <p>Each real site is built around the business&rsquo;s own name, phone, services, and towns.</p></div>
+    <div class="cards four">
+      <div class="card"><h3>Mobile-first homepage</h3><p style="margin:0;color:var(--muted)">Designed to read well on a phone, where most local customers look.</p></div>
+      <div class="card"><h3>Tap to call or text</h3><p style="margin:0;color:var(--muted)">Call and text buttons, plus a bar at the bottom of the screen on phones.</p></div>
+      <div class="card"><h3>Short estimate form</h3><p style="margin:0;color:var(--muted)">A few fields near the top of the page, so visitors can ask for a quote.</p></div>
+      <div class="card"><h3>Reviews, when real</h3><p style="margin:0;color:var(--muted)">A reviews section can show the business&rsquo;s own real reviews. This sample leaves them out rather than make any up.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="fq">
+  <div class="wrap" style="max-width:820px">
+    <h2 id="fq">Quick Answers</h2>
+    <details><summary>Is Sample Heating &amp; Air a real company?</summary><p>No. It is a made-up business created by Paxton Web Works to show a sample website. The phone number 717-555-0100 is a sample number.</p></details>
+    <details><summary>Does the Text Us button need a texting service?</summary><p>No. It uses a plain text link that opens the visitor&rsquo;s own messaging app, addressed to the business&rsquo;s number.</p></details>
+    <details><summary>Do the forms on this page send anything?</summary><p>No. The estimate and appointment forms are samples. Nothing typed into them is sent or stored.</p></details>
+    <details><summary>Can customers pay online?</summary><p>On a real site, a Pay online button can link to the payment page the business already uses. The button on this sample does not charge anything.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Sample Heating &amp; Air</h3>
+        <p>A made-up heating and cooling business, used only as a sample website by Paxton Web Works.</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><a href="tel:+17175550100">Call 717-555-0100</a> (sample)<br><a href="sms:+17175550100">Text 717-555-0100</a> (sample)<br>No real address</p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <p>Sample hours:<br>Mon&ndash;Fri, 8 AM&ndash;5 PM</p>
+      </div>
+    </div>
+    <p class="legal">Sample site by Paxton Web Works &middot; <span id="yr">2026</span> &middot; Sample Heating &amp; Air is fictional and is not a client. No forms send or store data, and no payments are processed.</p>
+  </div>
+</footer>
+
+<div class="callbar" role="group" aria-label="Quick contact">
+  <a class="c1" href="tel:+17175550100">Call</a>
+  <a class="c3" href="sms:+17175550100">Text</a>
+  <a class="c2" href="#estimate">Estimate</a>
+</div>
+
+<script>
+/* Sample site: every form and the payment button are disabled. Nothing is sent, stored, or charged. */
+(function(){
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  function sampleOnly(formId,msgId,text){
+    var f=document.getElementById(formId),ok=document.getElementById(msgId);
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      ok.style.display='block';
+      ok.textContent=text;
+      f.reset();
+    });
+  }
+  sampleOnly('est','ok','This is a sample form, so nothing was sent or saved.');
+  sampleOnly('appt','a-ok','This is a sample form, so no appointment was requested and nothing was sent or saved.');
+  document.getElementById('pay').addEventListener('click',function(){
+    document.getElementById('p-ok').style.display='block';
+  });
+})();
+</script>
+</body>
+</html>
